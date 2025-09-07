@@ -42,6 +42,7 @@ function App() {
     let newtodos = todos.filter((e) => {
       return e.id !== id;
     })
+    console.log(id)
     let a = confirm("Are you really want to delete this item?")
     if (a) {
       setTodos(newtodos)
@@ -96,7 +97,8 @@ function App() {
             <button onClick={handlesave} disabled={todo.length <= 2} className='bg-violet-800 hover:bg-violet-950 disabled:bg-violet-700 p-2 py-1 text-sm font-bold text-white rounded-md mx-6'>Save</button>
           </div>
         </div>
-        <input onChange={toggleFinished} type="checkbox" checked={showFinished} /> show Finished
+        <input onChange={toggleFinished} type="checkbox" name='check' id='check' checked={showFinished} />
+        <label htmlFor="check" className='cursor-pointer'> show Finished</label>
         <h2 className='text-lg font-bold'>Your Todos</h2>
         <div className="todos">
           {todos.length == 0 && <div className='m-5'>No todos to display</div>}
